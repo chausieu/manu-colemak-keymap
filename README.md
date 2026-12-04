@@ -81,7 +81,7 @@ Other features: one-key Alt-Tab (Alt held for 400 ms after the last tap), and LE
 | P+O+S+R | `position-relative` |
 | R+.+C | `.row.align-items-center.justify-content-center.gy-3` + Tab |
 | R+.+G | gradient button snippet |
-| S+P+. | `section.container.py-5` |
+| E+S+. | `section.container.py-5` |
 | F+L+U | `\| file_img_url: "" ` with cursor inside the quotes |
 
 `COMBO_COUNT` in `config.h` must equal the number of entries in `key_combos` (currently 33).

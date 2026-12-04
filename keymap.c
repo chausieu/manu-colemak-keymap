@@ -103,7 +103,7 @@ const uint16_t PROGMEM position_relative_combo[] = {KC_P, KC_O, KC_S, KC_R, COMB
 const uint16_t PROGMEM rowcenter_combo[] = {KC_R, KC_DOT, KC_C,  COMBO_END};
 const uint16_t PROGMEM hrefgradient_combo[] = {KC_R, KC_DOT, KC_G, COMBO_END};
 const uint16_t PROGMEM file_img_url_combo[] = {KC_F, KC_L, KC_U, COMBO_END};
-const uint16_t PROGMEM section_container_combo[] = {KC_S, KC_P, KC_DOT, COMBO_END};
+const uint16_t PROGMEM section_container_combo[] = {KC_E, KC_S, KC_DOT, COMBO_END};
 const uint16_t PROGMEM localhost_combo[] = {KC_H, KC_S, KC_T, COMBO_END};
 const uint16_t PROGMEM local_to_premio_combo[] = {KC_L, KC_P, KC_R, COMBO_END};
 
