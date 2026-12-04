@@ -20,11 +20,9 @@ enum custom_keycodes {
   RGB_SLD,
   COMMENT,
   ENDCOMMENT,
-  SHOPIFYDIR,
   CURLYPERCENT,
   CURLYPERCENTHYPHEN,
   SIGNATURE,
-  LAZYIMAGE,
   MINIMIZE,
   DIV_WRAPPER,
   ALT_TAB,
@@ -36,7 +34,6 @@ enum custom_keycodes {
   RENDER,
   PSEUDODIV,
   render_img,
-  liteYoutube,
   className,
   CLASS,
   STYLE,
@@ -47,20 +44,11 @@ enum custom_keycodes {
   GITPUSH,
   GITPULL,
   HEROKUPUSH,
-  THEMEWATCH,
-  MAKE,
   YOUR,
-  YOU,
-  WITH,
   DEGREE,
   TRADE,
   REG,
-  YOURE,
-  CONSTANT,
-  LAMDA,
   THANKS,
-  COULD,
-  STRING,
   RENAME,
   PRODUCTS,
   PAGES,
@@ -75,7 +63,10 @@ enum custom_keycodes {
   POSITION_RELATIVE,
   ROWCENTER,
   HREFGRADIENT,
-  FILEIMGURL
+  FILEIMGURL,
+  SECTION_CONTAINER,
+  LOCALHOST,
+  LOCAL_TO_PREMIO
 };
 
 
@@ -91,17 +82,10 @@ const uint16_t PROGMEM gitcommit_combo[] = {KC_H, KC_I, KC_C, COMBO_END};
 const uint16_t PROGMEM gitpush_combo[] = {KC_H, KC_I, KC_P, COMBO_END};
 const uint16_t PROGMEM herokupush_combo[] = {KC_H, KC_E, KC_I, KC_P, COMBO_END};
 const uint16_t PROGMEM gitpull_combo[] = {KC_H, KC_I, KC_U, COMBO_END};
-const uint16_t PROGMEM themewatch_combo[] = {KC_T, KC_H, KC_E, KC_W, COMBO_END};
-const uint16_t PROGMEM make_combo[] =  { KC_M, KC_K, COMBO_END};
-const uint16_t PROGMEM with_combo[] =  { KC_W, KC_SLASH, COMBO_END};
 const uint16_t PROGMEM your_combo[] =  { KC_U, KC_R, COMBO_END};
-const uint16_t PROGMEM you_combo[] =  { KC_Y, KC_U, COMBO_END};
 const uint16_t PROGMEM degree_combo[] =  { KC_D, KC_R, KC_E, COMBO_END};
 const uint16_t PROGMEM trade_combo[] =  { KC_T, KC_R, KC_E, COMBO_END};
 const uint16_t PROGMEM reg_combo[] =  { KC_R, KC_E, KC_G, COMBO_END};
-const uint16_t PROGMEM youre_combo[] =  { KC_Y, KC_R, COMBO_END};
-const uint16_t PROGMEM const_combo[] =  { KC_C, KC_T, COMBO_END};
-const uint16_t PROGMEM lamda_combo[] =  { KC_L, KC_D, COMBO_END};
 const uint16_t PROGMEM thanks_combo[] =  { KC_T, KC_K, KC_S, COMBO_END};
 const uint16_t PROGMEM rename_combo[] = {KC_D, KC_I, KC_R, KC_N, KC_E, COMBO_END};
 const uint16_t PROGMEM products_combo[] =  { KC_P, KC_R, KC_SLASH, COMBO_END};
@@ -119,6 +103,9 @@ const uint16_t PROGMEM position_relative_combo[] = {KC_P, KC_O, KC_S, KC_R, COMB
 const uint16_t PROGMEM rowcenter_combo[] = {KC_R, KC_DOT, KC_C,  COMBO_END};
 const uint16_t PROGMEM hrefgradient_combo[] = {KC_R, KC_DOT, KC_G, COMBO_END};
 const uint16_t PROGMEM file_img_url_combo[] = {KC_F, KC_L, KC_U, COMBO_END};
+const uint16_t PROGMEM section_container_combo[] = {KC_S, KC_P, KC_DOT, COMBO_END};
+const uint16_t PROGMEM localhost_combo[] = {KC_H, KC_S, KC_T, COMBO_END};
+const uint16_t PROGMEM local_to_premio_combo[] = {KC_L, KC_P, KC_R, COMBO_END};
 
 combo_t key_combos[COMBO_COUNT] = {
   COMBO(classname_combo, className),
@@ -131,7 +118,6 @@ combo_t key_combos[COMBO_COUNT] = {
   COMBO(gitcommit_combo, GITCOMMIT),
   COMBO(gitpush_combo, GITPUSH),
   COMBO(gitpull_combo, GITPULL),
-  COMBO(themewatch_combo, THEMEWATCH),
   COMBO(degree_combo, UC(0x00b0)),
   COMBO(trade_combo, UC(0x2122)),
   COMBO(reg_combo, UC(0x00ae)),
@@ -151,10 +137,13 @@ combo_t key_combos[COMBO_COUNT] = {
   COMBO(rowcenter_combo, ROWCENTER),
   COMBO(hrefgradient_combo,HREFGRADIENT),
   COMBO(herokupush_combo, HEROKUPUSH),
-  COMBO(file_img_url_combo, FILEIMGURL)
+  COMBO(file_img_url_combo, FILEIMGURL),
+  COMBO(section_container_combo, SECTION_CONTAINER),
+  COMBO(localhost_combo, LOCALHOST),
+  COMBO(local_to_premio_combo, LOCAL_TO_PREMIO)
 };
 
-//7 7 6 7 5 KC
+//7 7 6 7 5 KC`
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT_ergodox(KC_ESCAPE, KC_1, KC_2, KC_3, KC_4, KC_5, KC_TRANSPARENT,
     KC_TAB, KC_Q, KC_W, KC_F, KC_P, KC_G, KC_TRANSPARENT,
@@ -168,13 +157,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      KC_H, KC_N, KC_E, KC_I, KC_O, KC_MINUS,
      KC_TRANSPARENT, KC_K, KC_M, KC_COMMA, KC_DOT, KC_SLASH, KC_RSHIFT,
      KC_SPACE, KC_LBRACKET, KC_RBRACKET, KC_BSLASH, LT(3, KC_GRAVE),
-     KC_RCTL,  KC_DELETE, MT(MOD_RSFT, KC_TAB), KC_TRANSPARENT, KC_LGUI, LT(2,KC_ENTER)),
+     KC_RCTL,  KC_RALT, MT(MOD_RSFT, KC_TAB), KC_TRANSPARENT, KC_LGUI, LT(2,KC_ENTER)),
 
     [1] = LAYOUT_ergodox(KC_TRANSPARENT, LALT(KC_F3), KC_SPACE, LCTL(KC_COMMA), LCTL(KC_PGUP), LCTL(KC_PGDOWN), KC_TRANSPARENT,
     KC_TRANSPARENT, LALT(KC_F3), LCTL(KC_W), LCTL(KC_F), LCTL(LSFT(KC_G)), LCTL(LSFT(KC_L)),KC_TRANSPARENT,
     KC_DELETE, RCTL(KC_A), LCTL(KC_R), LCTL(KC_S), LCTL(KC_T), LCTL(KC_D),
     KC_TRANSPARENT, LCTL(KC_Z), LCTL(KC_X), RCTL(KC_C), RCTL(KC_V), RCTL(LSFT(KC_B)), KC_TRANSPARENT,
-    KC_TRANSPARENT, LCTL(LSFT(KC_Z)), KC_WWW_BACK, LCTL(KC_PGDOWN), KC_TRANSPARENT,
+    KC_TRANSPARENT, LCTL(LSFT(KC_Z)), KC_WWW_BACK, KC_WWW_FORWARD, KC_TRANSPARENT,
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,
 
     KC_TRANSPARENT, KC_F6, KC_PGUP, KC_PGDOWN, KC_LPRN, KC_RPRN, KC_PSCREEN,
@@ -199,8 +188,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_LSHIFT),
 
     [3] = LAYOUT_ergodox(KC_TRANSPARENT, KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_TRANSPARENT,
-     SHOPIFYDIR, SHOPIFYDIR, JUSTIFYCONTENT, ALIGNITEMS, LCTL(KC_P), liteYoutube, KC_TRANSPARENT,
-     KC_CAPSLOCK, CONSOLE_LOG, DIV_WRAPPER, LAZYIMAGE, CURLYPERCENT, render_img,
+     KC_TRANSPARENT, KC_TRANSPARENT, JUSTIFYCONTENT, ALIGNITEMS, LCTL(KC_P), KC_TRANSPARENT, KC_TRANSPARENT,
+     KC_CAPSLOCK, CONSOLE_LOG, DIV_WRAPPER, CURLYPERCENT, CURLYPERCENTHYPHEN, render_img,
     KC_TRANSPARENT, CURLYPERCENTHYPHEN, KC_TRANSPARENT, COMMENT, ENDCOMMENT, PSEUDODIV, KC_TRANSPARENT,
     KC_TRANSPARENT, KC_TRANSPARENT, GITADD, GITCOMMIT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,
 
@@ -287,43 +276,30 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
     case COMMENT:
       if (record->event.pressed) {
-        SEND_STRING("{% comment %}");
+        SEND_STRING("{% comment ");
       }
 
       break;
     case ENDCOMMENT:
       if (record->event.pressed) {
-        SEND_STRING("{% endcomment %}");
+        SEND_STRING("{% endcomment ");
       }
-      break;
-    case SHOPIFYDIR:
-      if (record->event.pressed) {
-        SEND_STRING("C:\\Users\\User\\source\\Workspaces\\Shopify\\");
-      }
-
       break;
     case CURLYPERCENT:
       if (record->event.pressed) {
-        SEND_STRING("{%  %}" SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT));
+        SEND_STRING("{%");
       }
       break;
 
     case CURLYPERCENTHYPHEN:
       if(record->event.pressed){
-        SEND_STRING("{%-  -%}" SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT));
+        SEND_STRING("{%-");
       }
       break;
 
     case SIGNATURE:
       if (record->event.pressed) {
         SEND_STRING("Charles Chau");
-      }
-      break;
-
-    case LAZYIMAGE:
-      if (record->event.pressed) {
-        SEND_STRING("img.[loading=\"lazy\" width=\"\" height=\"\"]");
-        SEND_STRING(SS_TAP(X_TAB));
       }
       break;
 
@@ -343,12 +319,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     case CONSOLE_LOG:
       if (record->event.pressed){
         SEND_STRING("console.log()" SS_TAP(X_LEFT));
-      }
-      break;
-    case liteYoutube:
-      if (record->event.pressed){
-        SEND_STRING("lite-youtube.[videoid playlabel]");
-        SEND_STRING(SS_LCTL("e"));
       }
       break;
     case ALT_TAB:
@@ -376,7 +346,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
       case ASSIGN:
         if (record->event.pressed){
-          SEND_STRING("{% assign  %}" SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT));
+          SEND_STRING("{% assign ");
         }
         break;
       case APPEND:
@@ -386,13 +356,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         break;
       case RENDER:
         if (record->event.pressed){
-          SEND_STRING("{%- render  -%}" SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT));
+          SEND_STRING("{% render ");
         }
         break;
 
       case render_img:
         if (record->event.pressed){
-          SEND_STRING("{%- render 'img' with  -%}" SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT) SS_TAP(X_LEFT) );
+          SEND_STRING("{% render 'img' with ");
         }
         break;
       case PSEUDODIV:
@@ -460,64 +430,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         SEND_STRING("git push heroku ");
       }
       break;
-
-      case THEMEWATCH:
-      if(record->event.pressed){
-        SEND_STRING("theme watch -e ");
-      }
-      break;
-
-      case MAKE :
-      if(record->event.pressed){
-        SEND_STRING("make ");
-      }
-      break;
         case YOUR :
       if(record->event.pressed){
         SEND_STRING("your ");
-      }
-      break;
-        case YOU :
-      if(record->event.pressed){
-        SEND_STRING("you ");
-      }
-      break;
-        case WITH :
-      if(record->event.pressed){
-        SEND_STRING("with ");
-      }
-      break;
-
-      case YOURE :
-      if(record->event.pressed){
-        SEND_STRING("you're ");
-      }
-      break;
-        case CONSTANT :
-      if(record->event.pressed){
-        SEND_STRING("const ");
-      }
-      break;
-        case LAMDA :
-      if(record->event.pressed){
-        SEND_STRING("=> {}" SS_TAP(X_LEFT) SS_TAP(X_ENTER));
       }
       break;
 
       case THANKS :
       if(record->event.pressed){
         SEND_STRING("Thanks");
-      }
-      break;
-      case COULD :
-      if(record->event.pressed){
-        SEND_STRING("could ");
-      }
-      break;
-
-      case STRING :
-      if (record->event.pressed){
-        SEND_STRING("string");
       }
       break;
 
@@ -599,15 +520,42 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
       }
       break;
 
+    case SECTION_CONTAINER:
+      if(record->event.pressed){
+        SEND_STRING("section.container.py-5");
+      }
+      break;
+
+    case LOCALHOST:
+      if(record->event.pressed){
+        SEND_STRING("localhost:");
+      }
+      break;
+
+    // Address bar: replace "http://localhost:9299" (21 chars) with "https://premioinc.com", keep the path.
+    // Needs Chrome/Edge "Always show full URLs" so the bar starts with http://
+    case LOCAL_TO_PREMIO:
+      if(record->event.pressed){
+        SEND_STRING(SS_LCTL("l") SS_DELAY(100) SS_TAP(X_HOME));
+        register_code(KC_LSFT);
+        for (uint8_t i = 0; i < 21; i++) {
+          tap_code(KC_RIGHT);
+        }
+        unregister_code(KC_LSFT);
+        SEND_STRING("https://premioinc.com" SS_TAP(X_ENTER));
+      }
+      break;
+
     case FILEIMGURL:
       if (record->event.pressed){
-        SEND_STRING("| file_img_url: \"master\" ");
+        SEND_STRING("| file_img_url: \"\" " SS_TAP(X_LEFT) SS_TAP(X_LEFT));
       }
       break;
 
       case AZCOPY:
       if (record->event.pressed){
-        SEND_STRING("azcopy copy \'.\\CSV\\*\' 'https://premio.blob.core.windows.net/premio-shared/product-datasheet/CSV/?sv=2018-03-28&si=premio-shared-candt&sr=c&sig=FS9ZU5EmIt5Q4lNhPM8fjfYsRpqX8ZZSgkoxobzo5RA%3D'");
+        // No SAS token: add one yourself after typing, or use `azcopy login`.
+        SEND_STRING("azcopy copy \'.\\CSV\\*\' 'https://premio.blob.core.windows.net/premio-shared/product-datasheet/CSV/'");
       }
   }
   return true;
@@ -629,6 +577,15 @@ void led_set_user(uint8_t usb_led) {
   } else {
     ergodox_right_led_3_off();
   }
+}
+
+bool encoder_update_user(uint8_t index, bool clockwise) {
+  if (clockwise) {
+    tap_code(KC_UP);
+  } else {
+    tap_code(KC_DOWN);
+  }
+  return false;
 }
 
 uint32_t layer_state_set_user(uint32_t state)
